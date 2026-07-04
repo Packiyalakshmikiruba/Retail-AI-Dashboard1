@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Business Reports | Retail AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { background: #0f172a; font-family: 'Plus Jakarta Sans', sans-serif; color: #f8fafc; }
+
+        /* Sidebar */
+        .sidebar { width: 260px; height: 100vh; background: #1e293b; position: fixed; padding: 20px; border-right: 1px solid #334155; }
+        .sidebar h4 { color: #38bdf8; font-weight: 700; margin-bottom: 2rem; }
+        .sidebar a { color: #94a3b8; text-decoration: none; padding: 14px 20px; display: block; border-radius: 12px; margin-bottom: 8px; transition: 0.3s; }
+        .sidebar a:hover, .sidebar a.active { background: #38bdf8; color: #0f172a; font-weight: 600; }
+
+        /* Main Content */
+        .main-content { margin-left: 260px; padding: 40px; }
+        
+        /* Report Cards */
+        .report-card { 
+            border-radius: 20px; border: 1px solid #334155; 
+            background: #1e293b; color: white;
+            transition: 0.3s; padding: 25px; text-align: center;
+        }
+        .report-card:hover { transform: translateY(-5px); border-color: #38bdf8; }
+        
+        /* Table Styles */
+        .table-card { border-radius: 24px; background: #1e293b; padding: 30px; border: 1px solid #334155; }
+        .table { color: #ffffff !important; }
+        .table thead { color: #94a3b8 !important; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
+        .table tbody tr { border-bottom: 1px solid #334155; }
+        
+        .btn-export { border-radius: 10px; font-weight: 600; padding: 10px 20px; border: none; }
+        .btn-outline-primary { color: #38bdf8; border: 1px solid #38bdf8; }
+        .btn-outline-primary:hover { background: #38bdf8; color: #0f172a; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h4 class="text-center py-2"><i class="fas fa-robot me-2"></i> Retail AI</h4>
+    <a href="{% url 'dashboard' %}"><i class="fas fa-chart-line me-2"></i> Dashboard</a>
+    <a href="{% url 'reports' %}" class="active"><i class="fas fa-file-alt me-2"></i> Reports</a>
+</div>
+
+<div class="main-content">
+    <div class="d-flex justify-content-between align-items-center">
+        <h3>Business Reports</h3>
+        <div>
+            <a href="{% url 'export_excel' %}" class="btn btn-success btn-export me-2"><i class="fas fa-file-excel me-2"></i> Excel</a>
+            <a href="{% url 'export_pdf' %}" class="btn btn-danger btn-export"><i class="fas fa-file-pdf me-2"></i> PDF</a>
+        </div>
+    </div>
+    
+    <div class="row mt-4 g-4">
+        <div class="col-md-4">
+            <div class="report-card">
+                <i class="fas fa-calendar-day fa-2x text-info mb-3"></i>
+                <h5>Daily Report</h5>
+                <a href="{% url 'daily_report' %}" class="btn btn-outline-primary mt-3 w-100">View Data</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="report-card">
+                <i class="fas fa-calendar-alt fa-2x text-info mb-3"></i>
+                <h5>Monthly Report</h5>
+                <a href="{% url 'monthly_report' %}" class="btn btn-outline-primary mt-3 w-100">View Data</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="report-card">
+                <i class="fas fa-calendar-check fa-2x text-info mb-3"></i>
+                <h5>Yearly Report</h5>
+                <a href="{% url 'yearly_report' %}" class="btn btn-outline-primary mt-3 w-100">View Data</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-card mt-5">
+        <h4 class="mb-4">{{ title }}</h4>
+        <div class="table-responsive">
+            <table class="table table-borderless align-middle">
+                <thead>
+                    <tr><th>Product</th><th>Customer</th><th>Price</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    {% for s in sales %}
+                    <tr>
+                        <td class="fw-bold">{{ s.product.name }}</td>
+                        <td>{{ s.customer.name }}</td>
+                        <td class="text-success fw-bold">₹{{ s.total_price }}</td>
+                        <td>{{ s.date|date:"d-m-Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-center text-muted py-5">No records found for this period!</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

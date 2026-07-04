@@ -1,0 +1,11 @@
+<html>
+<body>
+    <h1>Sales Report</h1>
+    <table border="1">
+        <tr><th>Product</th><th>Price</th></tr>
+        {% for s in sales %}
+        <tr><td>{{ s.product.name }}</td><td>{{ s.total_price }}</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

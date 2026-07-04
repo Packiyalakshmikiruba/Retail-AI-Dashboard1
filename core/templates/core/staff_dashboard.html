@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card p-5 text-center">
+            <i class="fas fa-cart-plus fa-4x text-success mb-3"></i>
+            <h3>Sales Terminal</h3>
+            <p>Welcome back! Please use the button below to add new customer sales to the system.</p>
+            <div class="mt-4">
+                <a href="{% url 'add_sale' %}" class="btn btn-success btn-lg px-5">
+                    <i class="fas fa-plus me-2"></i> Add New Sale
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5>Your Recent Sales</h5>
+            <p>You have completed 15 sales today.</p>
+            <button class="btn btn-sm btn-outline-secondary">View My History</button>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5>Quick Help</h5>
+            <p>If you face any issues while adding a sale, please contact the System Administrator.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

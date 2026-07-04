@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-4 bg-primary text-white">
+            <h5>Total Revenue</h5>
+            <h3>₹15,40,000</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 bg-success text-white">
+            <h5>Total Sales</h5>
+            <h3>1,250</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 bg-warning text-dark">
+            <h5>Active Staff</h5>
+            <h3>12</h3>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h5>System Control</h5>
+            <p>Use the sidebar to manage AI models, view comprehensive business reports, and perform system maintenance.</p>
+            <a href="{% url 'ml' %}" class="btn btn-outline-primary">Open AI Module</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4">
+            <h5>Admin Actions</h5>
+            <ul class="list-unstyled">
+                <li class="py-2 border-bottom"><i class="fas fa-user-shield me-2"></i> User Management</li>
+                <li class="py-2 border-bottom"><i class="fas fa-database me-2"></i> Backup Database</li>
+                <li class="py-2"><i class="fas fa-cog me-2"></i> System Settings</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
